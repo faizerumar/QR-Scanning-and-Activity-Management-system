@@ -17,7 +17,7 @@ class ScanController extends Controller
     }
 
     // Dashboard totals
-   
+    
 public function stats()
 {
     $divisions = \App\Models\Division::query()
@@ -27,6 +27,12 @@ public function stats()
             'children as attendance_count' => function ($query) {
                 $query->whereHas('attendance', function ($activity) {
                     $activity->where('is_present', true);
+                });
+            },
+
+            'children as guardian_attendance_count' => function ($query) {
+                $query->whereHas('attendance', function ($activity) {
+                    $activity->where('guardian_is_present', true);
                 });
             },
 
@@ -54,6 +60,11 @@ public function stats()
 
         'attendance' => Attendance::where(
             'is_present',
+            true
+        )->count(),
+
+        'guardian_attendance' => Attendance::where(
+            'guardian_is_present',
             true
         )->count(),
 
@@ -85,8 +96,8 @@ public function stats()
             'refreshment',
             'lunch',
         ])
-        ->where('qr_code', trim($validated['qr_code']))
-        ->first();
+            ->where('qr_code', trim($validated['qr_code']))
+            ->first();
 
         if (!$child) {
             return response()->json([
@@ -112,6 +123,9 @@ public function stats()
                 'attendance' =>
                     (bool) ($child->attendance?->is_present ?? false),
 
+                'guardian_attendance' =>
+                    (bool) ($child->attendance?->guardian_is_present ?? false),
+
                 'refreshment' =>
                     (bool) ($child->refreshment?->is_given ?? false),
 
@@ -135,6 +149,7 @@ public function stats()
 
         if (!in_array($activity, [
             'attendance',
+            'guardian_attendance',
             'refreshment',
             'lunch',
         ], true)) {
@@ -155,6 +170,16 @@ public function stats()
                     [
                         'is_present' => $status,
                         'marked_at' => $status ? now() : null,
+                    ]
+                );
+            }
+
+            if ($activity === 'guardian_attendance') {
+                $child->attendance()->updateOrCreate(
+                    [],
+                    [
+                        'guardian_is_present' => $status,
+                        'guardian_marked_at' => $status ? now() : null,
                     ]
                 );
             }
@@ -184,7 +209,9 @@ public function stats()
             'success' => true,
             'activity' => $activity,
             'status' => $status,
-            'message' => 'Activity updated successfully.',
+            'message' => $activity === 'guardian_attendance'
+                ? 'Guardian attendance updated successfully.'
+                : 'Activity updated successfully.',
         ]);
     }
 }

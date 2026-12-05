@@ -48,7 +48,7 @@
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 12px;
             margin-bottom: 20px;
         }
@@ -131,6 +131,10 @@
             border-radius: 20px;
             transition: width .3s ease;
         }
+
+        .progress-fill.guardian {
+    background: #8052b8;
+}
 
         .progress-fill.refreshment {
             background: #1756a9;
@@ -427,6 +431,11 @@
         </div>
 
         <div class="stat">
+    <small>Guardian Attendance</small>
+    <strong id="guardianAttendanceCount">0</strong>
+</div>
+
+        <div class="stat">
             <small>Refreshments Given</small>
             <strong id="refreshmentCount">0</strong>
         </div>
@@ -559,6 +568,19 @@
                     </button>
 
                 </div>
+
+                <div class="activity">
+
+    <div class="activity-info">
+        <strong>Guardian Attendance</strong>
+        <span class="status" id="guardian_attendanceStatus"></span>
+    </div>
+
+    <button id="guardian_attendanceButton" class="success">
+        Mark Guardian Present
+    </button>
+
+</div>
 
                 <div class="activity">
 
@@ -732,6 +754,9 @@ async function loadStats() {
         document.getElementById('attendanceCount').textContent =
             stats.attendance;
 
+        document.getElementById('guardianAttendanceCount').textContent =
+    stats.guardian_attendance;
+
         document.getElementById('refreshmentCount').textContent =
             stats.refreshments;
 
@@ -881,6 +906,14 @@ exportDivision.value = previousSelection;
         );
 
         addProgress(
+    card,
+    'Guardian Attendance',
+    Number(division.guardian_attendance_count || 0),
+    total,
+    'guardian'
+);
+
+        addProgress(
             card,
             'Refreshments',
             Number(division.refreshment_count || 0),
@@ -1014,6 +1047,8 @@ function displayChild() {
 
     updateActivityDisplay('attendance');
 
+    updateActivityDisplay('guardian_attendance');
+
     updateActivityDisplay('refreshment');
 
     updateActivityDisplay('lunch');
@@ -1041,8 +1076,13 @@ function updateActivityDisplay(activity) {
 
         statusElement.textContent = 'Completed';
 
-        button.textContent =
-            activity === 'attendance' ? 'Undo Present' : 'Undo Given';
+        if (activity === 'attendance') {
+            button.textContent = 'Undo Present';
+        } else if (activity === 'guardian_attendance') {
+            button.textContent = 'Undo Guardian Present';
+        } else {
+            button.textContent = 'Undo Given';
+        }
 
         button.className = 'danger';
 
@@ -1050,13 +1090,17 @@ function updateActivityDisplay(activity) {
 
         statusElement.textContent = 'Not completed';
 
-        button.textContent =
-            activity === 'attendance' ? 'Mark Present' : 'Mark Given';
+        if (activity === 'attendance') {
+            button.textContent = 'Mark Present';
+        } else if (activity === 'guardian_attendance') {
+            button.textContent = 'Mark Guardian Present';
+        } else {
+            button.textContent = 'Mark Given';
+        }
 
         button.className = 'success';
 
     }
-
 }
 
 
@@ -1225,6 +1269,11 @@ document.getElementById('attendanceButton').addEventListener(
 
     () => updateActivity('attendance')
 
+);
+
+document.getElementById('guardian_attendanceButton').addEventListener(
+    'click',
+    () => updateActivity('guardian_attendance')
 );
 
 document.getElementById('refreshmentButton').addEventListener(

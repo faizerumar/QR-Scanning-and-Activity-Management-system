@@ -27,7 +27,7 @@
             width: 100%;
             table-layout: fixed;
             border-collapse: separate;
-            border-spacing: 2mm 1mm;
+            border-spacing: 3mm 3mm;
         }
 
         .cards-table td {
@@ -41,7 +41,7 @@
         .qr-card {
             position: relative;
             width: 100%;
-            height: 69mm;
+            height: 65mm;
             border: 1px solid #9baabd;
             border-radius: 4px;
             overflow: hidden;

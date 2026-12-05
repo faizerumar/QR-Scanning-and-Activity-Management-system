@@ -47,7 +47,8 @@ class ActivityExport implements
             'Child Number',
             'Child Name',
             'QR Code',
-            'Attendance',
+            'Child Attendance',
+            'Guardian Attendance',
             'Refreshments',
             'Lunch',
         ];
@@ -61,10 +62,16 @@ class ActivityExport implements
             $child->child_number,
             $child->child_name ?: 'Child ' . $child->child_number,
             $child->qr_code,
+
             ($child->attendance?->is_present ?? false)
                 ? 'COMPLETED' : 'PENDING',
+
+            ($child->attendance?->guardian_is_present ?? false)
+                ? 'COMPLETED' : 'PENDING',
+
             ($child->refreshment?->is_given ?? false)
                 ? 'COMPLETED' : 'PENDING',
+
             ($child->lunch?->is_given ?? false)
                 ? 'COMPLETED' : 'PENDING',
         ];

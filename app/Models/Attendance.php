@@ -13,11 +13,15 @@ class Attendance extends Model
         'child_id',
         'is_present',
         'marked_at',
+        'guardian_is_present',
+        'guardian_marked_at',
     ];
 
     protected $casts = [
         'is_present' => 'boolean',
         'marked_at' => 'datetime',
+        'guardian_is_present' => 'boolean',
+        'guardian_marked_at' => 'datetime',
     ];
 
     public function child(): BelongsTo

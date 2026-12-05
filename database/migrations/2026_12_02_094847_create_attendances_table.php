@@ -9,24 +9,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('attendance', function (Blueprint $table) {
-            $table->id();
+        Schema::table('attendance', function (Blueprint $table) {
+            $table->boolean('guardian_is_present')
+                ->default(false)
+                ->after('is_present');
 
-            $table->foreignId('child_id')
-                  ->unique()
-                  ->constrained('children')
-                  ->cascadeOnDelete();
-
-            $table->boolean('is_present')->default(false);
-
-            $table->timestamp('marked_at')->nullable();
-
-            $table->timestamps();
+            $table->timestamp('guardian_marked_at')
+                ->nullable()
+                ->after('marked_at');
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('attendance');
+        Schema::table('attendance', function (Blueprint $table) {
+            $table->dropColumn([
+                'guardian_is_present',
+                'guardian_marked_at',
+            ]);
+        });
     }
 };
