@@ -48,7 +48,7 @@
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 12px;
             margin-bottom: 20px;
         }
@@ -285,6 +285,14 @@
             color: #53647c;
         }
 
+        .activity-section-title {
+            margin: 22px 0 4px;
+            padding-top: 12px;
+            border-top: 2px solid #e8edf3;
+            font-size: 17px;
+            color: #17365d;
+        }
+
         .activity {
             display: flex;
             align-items: center;
@@ -294,9 +302,21 @@
             border-bottom: 1px solid #e8edf3;
         }
 
+        .activity-info {
+            min-width: 0;
+        }
+
         .activity-info strong {
             display: block;
             margin-bottom: 5px;
+        }
+
+        .activity button {
+            max-width: 55%;
+            flex-shrink: 0;
+            white-space: normal;
+            line-height: 1.25;
+            text-align: center;
         }
 
         .status {
@@ -436,13 +456,23 @@
 </div>
 
         <div class="stat">
-            <small>Refreshments Given</small>
+            <small>Child Refreshments</small>
             <strong id="refreshmentCount">0</strong>
         </div>
 
         <div class="stat">
-            <small>Lunch Given</small>
+            <small>Child Lunch</small>
             <strong id="lunchCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Guardian Refreshments</small>
+            <strong id="guardianRefreshmentCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>Guardian Lunch</small>
+            <strong id="guardianLunchCount">0</strong>
         </div>
 
     </section>
@@ -556,56 +586,56 @@
 
                 <h2>Activity Management</h2>
 
-                <div class="activity">
+                <h3 class="activity-section-title">Child Activities</h3>
 
+                <div class="activity">
                     <div class="activity-info">
-                        <strong>Attendance</strong>
+                        <strong>Child Attendance</strong>
                         <span class="status" id="attendanceStatus"></span>
                     </div>
-
-                    <button id="attendanceButton" class="success">
-                        Mark Present
-                    </button>
-
+                    <button id="attendanceButton" class="success">Mark Child Present</button>
                 </div>
 
                 <div class="activity">
-
-    <div class="activity-info">
-        <strong>Guardian Attendance</strong>
-        <span class="status" id="guardian_attendanceStatus"></span>
-    </div>
-
-    <button id="guardian_attendanceButton" class="success">
-        Mark Guardian Present
-    </button>
-
-</div>
-
-                <div class="activity">
-
                     <div class="activity-info">
-                        <strong>Refreshments</strong>
+                        <strong>Child Refreshments</strong>
                         <span class="status" id="refreshmentStatus"></span>
                     </div>
-
-                    <button id="refreshmentButton" class="success">
-                        Mark Given
-                    </button>
-
+                    <button id="refreshmentButton" class="success">Mark Child Refreshments Given</button>
                 </div>
 
                 <div class="activity">
-
                     <div class="activity-info">
-                        <strong>Lunch</strong>
+                        <strong>Child Lunch</strong>
                         <span class="status" id="lunchStatus"></span>
                     </div>
+                    <button id="lunchButton" class="success">Mark Child Lunch Given</button>
+                </div>
 
-                    <button id="lunchButton" class="success">
-                        Mark Given
-                    </button>
+                <h3 class="activity-section-title">Guardian Activities</h3>
 
+                <div class="activity">
+                    <div class="activity-info">
+                        <strong>Guardian Attendance</strong>
+                        <span class="status" id="guardian_attendanceStatus"></span>
+                    </div>
+                    <button id="guardian_attendanceButton" class="success">Mark Guardian Present</button>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-info">
+                        <strong>Guardian Refreshments</strong>
+                        <span class="status" id="guardian_refreshmentStatus"></span>
+                    </div>
+                    <button id="guardian_refreshmentButton" class="success">Mark Guardian Refreshments Given</button>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-info">
+                        <strong>Guardian Lunch</strong>
+                        <span class="status" id="guardian_lunchStatus"></span>
+                    </div>
+                    <button id="guardian_lunchButton" class="success">Mark Guardian Lunch Given</button>
                 </div>
 
                 <button id="scanNext" class="primary">
@@ -629,7 +659,7 @@
     <h2>Export Tournament Records</h2>
 
     <p>
-        Download attendance, refreshments and lunch records
+        Download separate child and guardian attendance, refreshments and lunch records
         as an Excel or CSV spreadsheet.
     </p>
 
@@ -762,6 +792,12 @@ async function loadStats() {
 
         document.getElementById('lunchCount').textContent =
             stats.lunches;
+
+        document.getElementById('guardianRefreshmentCount').textContent =
+            stats.guardian_refreshments;
+
+        document.getElementById('guardianLunchCount').textContent =
+            stats.guardian_lunches;
 
         renderDivisionReport(stats.divisions);
 
@@ -900,7 +936,7 @@ exportDivision.value = previousSelection;
 
         addProgress(
             card,
-            'Attendance',
+            'Child Attendance',
             Number(division.attendance_count || 0),
             total
         );
@@ -915,7 +951,7 @@ exportDivision.value = previousSelection;
 
         addProgress(
             card,
-            'Refreshments',
+            'Child Refreshments',
             Number(division.refreshment_count || 0),
             total,
             'refreshment'
@@ -923,8 +959,24 @@ exportDivision.value = previousSelection;
 
         addProgress(
             card,
-            'Lunch',
+            'Child Lunch',
             Number(division.lunch_count || 0),
+            total,
+            'lunch'
+        );
+
+        addProgress(
+            card,
+            'Guardian Refreshments',
+            Number(division.guardian_refreshment_count || 0),
+            total,
+            'refreshment'
+        );
+
+        addProgress(
+            card,
+            'Guardian Lunch',
+            Number(division.guardian_lunch_count || 0),
             total,
             'lunch'
         );
@@ -1052,6 +1104,8 @@ function displayChild() {
     updateActivityDisplay('refreshment');
 
     updateActivityDisplay('lunch');
+    updateActivityDisplay('guardian_refreshment');
+    updateActivityDisplay('guardian_lunch');
 
 }
 
@@ -1076,13 +1130,15 @@ function updateActivityDisplay(activity) {
 
         statusElement.textContent = 'Completed';
 
-        if (activity === 'attendance') {
-            button.textContent = 'Undo Present';
-        } else if (activity === 'guardian_attendance') {
-            button.textContent = 'Undo Guardian Present';
-        } else {
-            button.textContent = 'Undo Given';
-        }
+        const labels = {
+            attendance: 'Undo Child Present',
+            guardian_attendance: 'Undo Guardian Present',
+            refreshment: 'Undo Child Refreshments',
+            lunch: 'Undo Child Lunch',
+            guardian_refreshment: 'Undo Guardian Refreshments',
+            guardian_lunch: 'Undo Guardian Lunch'
+        };
+        button.textContent = labels[activity] || 'Undo';
 
         button.className = 'danger';
 
@@ -1090,13 +1146,15 @@ function updateActivityDisplay(activity) {
 
         statusElement.textContent = 'Not completed';
 
-        if (activity === 'attendance') {
-            button.textContent = 'Mark Present';
-        } else if (activity === 'guardian_attendance') {
-            button.textContent = 'Mark Guardian Present';
-        } else {
-            button.textContent = 'Mark Given';
-        }
+        const labels = {
+            attendance: 'Mark Child Present',
+            guardian_attendance: 'Mark Guardian Present',
+            refreshment: 'Mark Child Refreshments Given',
+            lunch: 'Mark Child Lunch Given',
+            guardian_refreshment: 'Mark Guardian Refreshments Given',
+            guardian_lunch: 'Mark Guardian Lunch Given'
+        };
+        button.textContent = labels[activity] || 'Mark';
 
         button.className = 'success';
 
@@ -1290,6 +1348,16 @@ document.getElementById('lunchButton').addEventListener(
 
     () => updateActivity('lunch')
 
+);
+
+document.getElementById('guardian_refreshmentButton').addEventListener(
+    'click',
+    () => updateActivity('guardian_refreshment')
+);
+
+document.getElementById('guardian_lunchButton').addEventListener(
+    'click',
+    () => updateActivity('guardian_lunch')
 );
 
 

@@ -5,15 +5,11 @@ namespace App\Exports;
 use App\Models\Child;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 
-class ActivityExport implements
-    FromCollection,
-    WithHeadings,
-    WithMapping,
-    ShouldAutoSize
+class ActivityExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize
 {
     protected ?int $divisionId;
 
@@ -25,12 +21,7 @@ class ActivityExport implements
     public function collection(): Collection
     {
         return Child::query()
-            ->with([
-                'division',
-                'attendance',
-                'refreshment',
-                'lunch',
-            ])
+            ->with(['division', 'attendance', 'refreshment', 'lunch'])
             ->when($this->divisionId, function ($query) {
                 $query->where('division_id', $this->divisionId);
             })
@@ -48,9 +39,11 @@ class ActivityExport implements
             'Child Name',
             'QR Code',
             'Child Attendance',
+            'Child Refreshments',
+            'Child Lunch',
             'Guardian Attendance',
-            'Refreshments',
-            'Lunch',
+            'Guardian Refreshments',
+            'Guardian Lunch',
         ];
     }
 
@@ -62,18 +55,12 @@ class ActivityExport implements
             $child->child_number,
             $child->child_name ?: 'Child ' . $child->child_number,
             $child->qr_code,
-
-            ($child->attendance?->is_present ?? false)
-                ? 'COMPLETED' : 'PENDING',
-
-            ($child->attendance?->guardian_is_present ?? false)
-                ? 'COMPLETED' : 'PENDING',
-
-            ($child->refreshment?->is_given ?? false)
-                ? 'COMPLETED' : 'PENDING',
-
-            ($child->lunch?->is_given ?? false)
-                ? 'COMPLETED' : 'PENDING',
+            ($child->attendance?->is_present ?? false) ? 'COMPLETED' : 'PENDING',
+            ($child->refreshment?->is_given ?? false) ? 'COMPLETED' : 'PENDING',
+            ($child->lunch?->is_given ?? false) ? 'COMPLETED' : 'PENDING',
+            ($child->attendance?->guardian_is_present ?? false) ? 'COMPLETED' : 'PENDING',
+            ($child->refreshment?->guardian_is_given ?? false) ? 'COMPLETED' : 'PENDING',
+            ($child->lunch?->guardian_is_given ?? false) ? 'COMPLETED' : 'PENDING',
         ];
     }
 }
