@@ -18,10 +18,19 @@ class ActivityExport implements FromCollection, WithHeadings, WithMapping, Shoul
         $this->divisionId = $divisionId;
     }
 
+    /**
+     * Retrieve children and their related activity records.
+     */
     public function collection(): Collection
     {
         return Child::query()
-            ->with(['division', 'attendance', 'refreshment', 'lunch'])
+            ->with([
+                'division',
+                'attendance',
+                'refreshment',
+                'lunch',
+                'guardians',
+            ])
             ->when($this->divisionId, function ($query) {
                 $query->where('division_id', $this->divisionId);
             })
@@ -30,6 +39,9 @@ class ActivityExport implements FromCollection, WithHeadings, WithMapping, Shoul
             ->get();
     }
 
+    /**
+     * Excel and CSV column headings.
+     */
     public function headings(): array
     {
         return [
@@ -38,29 +50,108 @@ class ActivityExport implements FromCollection, WithHeadings, WithMapping, Shoul
             'Child Number',
             'Child Name',
             'QR Code',
+
             'Child Attendance',
             'Child Refreshments',
             'Child Lunch',
+
+            'Total Registered Guardians',
+
             'Guardian Attendance',
             'Guardian Refreshments',
             'Guardian Lunch',
         ];
     }
 
+    /**
+     * Generate one summary row per child.
+     */
     public function map($child): array
     {
+        $divisionNumber = $child->division?->division_number ?? '';
+
+        $divisionName = $child->division?->division_name ?? '';
+
+        $childName = $child->child_name
+            ?: 'Child ' . $child->child_number;
+
+        /*
+         * Child activity statuses.
+         */
+        $childAttendance = $child->attendance?->is_present
+            ? 'COMPLETED'
+            : 'PENDING';
+
+        $childRefreshments = $child->refreshment?->is_given
+            ? 'COMPLETED'
+            : 'PENDING';
+
+        $childLunch = $child->lunch?->is_given
+            ? 'COMPLETED'
+            : 'PENDING';
+
+        /*
+         * Retrieve all registered guardians.
+         */
+        $guardians = $child->guardians;
+
+        $totalGuardians = $guardians->count();
+
+        /*
+         * Count completed guardian activities.
+         */
+        $guardianAttendanceCompleted = $guardians->filter(
+            fn ($guardian) => (bool) $guardian->attendance_is_present
+        )->count();
+
+        $guardianRefreshmentsCompleted = $guardians->filter(
+            fn ($guardian) => (bool) $guardian->refreshment_is_given
+        )->count();
+
+        $guardianLunchCompleted = $guardians->filter(
+            fn ($guardian) => (bool) $guardian->lunch_is_given
+        )->count();
+
+        /*
+         * Format guardian activity summaries.
+         */
+        if ($totalGuardians === 0) {
+            $guardianAttendance = 'No guardians registered';
+            $guardianRefreshments = 'No guardians registered';
+            $guardianLunch = 'No guardians registered';
+        } else {
+            $guardianAttendance =
+                $guardianAttendanceCompleted . ' of ' .
+                $totalGuardians . ' completed';
+
+            $guardianRefreshments =
+                $guardianRefreshmentsCompleted . ' of ' .
+                $totalGuardians . ' completed';
+
+            $guardianLunch =
+                $guardianLunchCompleted . ' of ' .
+                $totalGuardians . ' completed';
+        }
+
+        /*
+         * Return exactly one row per child.
+         */
         return [
-            $child->division->division_number,
-            $child->division->division_name,
+            $divisionNumber,
+            $divisionName,
             $child->child_number,
-            $child->child_name ?: 'Child ' . $child->child_number,
+            $childName,
             $child->qr_code,
-            ($child->attendance?->is_present ?? false) ? 'COMPLETED' : 'PENDING',
-            ($child->refreshment?->is_given ?? false) ? 'COMPLETED' : 'PENDING',
-            ($child->lunch?->is_given ?? false) ? 'COMPLETED' : 'PENDING',
-            ($child->attendance?->guardian_is_present ?? false) ? 'COMPLETED' : 'PENDING',
-            ($child->refreshment?->guardian_is_given ?? false) ? 'COMPLETED' : 'PENDING',
-            ($child->lunch?->guardian_is_given ?? false) ? 'COMPLETED' : 'PENDING',
+
+            $childAttendance,
+            $childRefreshments,
+            $childLunch,
+
+            $totalGuardians,
+
+            $guardianAttendance,
+            $guardianRefreshments,
+            $guardianLunch,
         ];
     }
 }
