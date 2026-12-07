@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Child extends Model
@@ -33,5 +34,11 @@ class Child extends Model
     public function lunch(): HasOne
     {
         return $this->hasOne(Lunch::class);
+    }
+
+    public function guardians(): HasMany
+    {
+        return $this->hasMany(Guardian::class)
+            ->orderBy('guardian_number');
     }
 }

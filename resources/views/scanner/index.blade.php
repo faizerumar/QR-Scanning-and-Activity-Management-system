@@ -48,7 +48,7 @@
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
             margin-bottom: 20px;
         }
@@ -133,8 +133,8 @@
         }
 
         .progress-fill.guardian {
-    background: #8052b8;
-}
+            background: #8052b8;
+        }
 
         .progress-fill.refreshment {
             background: #1756a9;
@@ -209,60 +209,54 @@
         }
 
         .manual-number-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 8px 0 12px;
-}
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 8px 0 12px;
+        }
 
-.manual-number-group {
-    min-width: 0;
-}
+        .manual-number-group {
+            min-width: 0;
+        }
 
-.manual-number-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    color: #53647c;
-    margin-bottom: 5px;
-}
+        .manual-number-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #53647c;
+            margin-bottom: 5px;
+        }
 
-.manual-number-input {
-    display: flex;
-    align-items: center;
-    border: 1px solid #cbd3df;
-    border-radius: 8px;
-    overflow: hidden;
-    background: white;
-}
+        .manual-number-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #cbd3df;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
 
-.manual-number-input span {
-    padding: 13px;
-    background: #edf3fc;
-    color: #1756a9;
-    font-weight: bold;
-    font-size: 16px;
-}
+        .manual-number-input span {
+            padding: 13px;
+            background: #edf3fc;
+            color: #1756a9;
+            font-weight: bold;
+            font-size: 16px;
+        }
 
-.manual-number-input input {
-    border: 0;
-    outline: none;
-    margin: 0;
-    min-width: 0;
-    text-align: center;
-    font-weight: bold;
-    font-size: 20px;
-}
+        .manual-number-input input {
+            border: 0;
+            outline: none;
+            margin: 0;
+            min-width: 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
 
-.manual-number-input input:focus {
-    box-shadow: inset 0 0 0 2px #1756a9;
-}
-
-@media (max-width: 400px) {
-    .manual-number-row {
-        gap: 8px;
-    }
-}
+        .manual-number-input input:focus {
+            box-shadow: inset 0 0 0 2px #1756a9;
+        }
 
         .child-card {
             display: none;
@@ -346,69 +340,128 @@
             margin-top: 15px;
         }
 
+        /* GUARDIAN MANAGEMENT */
 
-/* ========================================
-   EXPORT PANEL
-======================================== */
+        .guardian-section {
+            margin-top: 22px;
+            padding-top: 12px;
+            border-top: 2px solid #e8edf3;
+        }
 
-.export-panel {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #0000000b;
-    margin-bottom: 20px;
-}
+        .guardian-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
 
-.export-panel p {
-    color: #68758a;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
+        .guardian-section-heading h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #17365d;
+        }
 
-.export-controls {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-}
+        .guardian-count {
+            color: #68758a;
+            font-size: 13px;
+            margin: 5px 0 15px;
+        }
 
-.export-controls select {
-    flex: 1;
-    min-width: 220px;
-    padding: 13px;
-    border: 1px solid #cbd3df;
-    border-radius: 8px;
-    font-size: 14px;
-    background: white;
-}
+        .guardian-card {
+            border: 1px solid #ded4ed;
+            background: #fcfaff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
 
-.export-excel {
-    background: #16834a;
+        .guardian-card h4 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: #69449a;
+        }
+
+        .guardian-card .activity {
+            border-bottom-color: #eee8f5;
+        }
+
+        .guardian-card .activity-section-title {
+            display: none;
+        }
+
+        .add-guardian-button {
+            background: #8052b8;
+            color: white;
+        }
+
+        .remove-guardian-button {
+    margin-top: 12px;
+    background: #b83232;
     color: white;
+    padding: 9px 13px;
+    font-size: 12px;
 }
 
-.export-csv {
-    background: #1756a9;
-    color: white;
+.remove-guardian-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
 }
 
-.export-excel:hover,
-.export-csv:hover {
-    opacity: .9;
-}
+        .guardian-empty {
+            color: #68758a;
+            font-size: 13px;
+            padding: 10px 0;
+        }
 
-@media (max-width: 750px) {
-    .export-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
+        /* EXPORT PANEL */
 
-    .export-controls select,
-    .export-controls button {
-        width: 100%;
-    }
-}
+        .export-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0000000b;
+            margin-bottom: 20px;
+        }
 
+        .export-panel p {
+            color: #68758a;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .export-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .export-controls select {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px;
+            border: 1px solid #cbd3df;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .export-excel {
+            background: #16834a;
+            color: white;
+        }
+
+        .export-csv {
+            background: #1756a9;
+            color: white;
+        }
+
+        .export-excel:hover,
+        .export-csv:hover {
+            opacity: .9;
+        }
 
         @media (max-width: 750px) {
             body {
@@ -422,6 +475,32 @@
             .main-grid,
             .division-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .export-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .export-controls select,
+            .export-controls button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .manual-number-row {
+                gap: 8px;
+            }
+
+            .activity {
+                align-items: flex-start;
+            }
+
+            .activity button {
+                max-width: 48%;
+                font-size: 12px;
+                padding: 10px;
             }
         }
     </style>
@@ -446,14 +525,19 @@
         </div>
 
         <div class="stat">
-            <small>Attendance</small>
+            <small>Total Guardians</small>
+            <strong id="totalGuardians">200</strong>
+        </div>
+
+        <div class="stat">
+            <small>Child Attendance</small>
             <strong id="attendanceCount">0</strong>
         </div>
 
         <div class="stat">
-    <small>Guardian Attendance</small>
-    <strong id="guardianAttendanceCount">0</strong>
-</div>
+            <small>Guardian Attendance</small>
+            <strong id="guardianAttendanceCount">0</strong>
+        </div>
 
         <div class="stat">
             <small>Child Refreshments</small>
@@ -504,61 +588,62 @@
 
             <h2>Manual Entry</h2>
 
-           <form id="manualForm">
+            <form id="manualForm">
 
-    <div class="manual-number-row">
+                <div class="manual-number-row">
 
-        <div class="manual-number-group">
-            <label for="divisionNumber">Division Number</label>
+                    <div class="manual-number-group">
+                        <label for="divisionNumber">Division Number</label>
 
-            <div class="manual-number-input">
-                <span>D</span>
+                        <div class="manual-number-input">
+                            <span>D</span>
 
-                <input
-                    type="text"
-                    id="divisionNumber"
-                    placeholder="01"
-                    inputmode="numeric"
-                    pattern="[0-9]{1,2}"
-                    maxlength="2"
-                    autocomplete="off"
-                    required
-                >
-            </div>
-        </div>
+                            <input
+                                type="text"
+                                id="divisionNumber"
+                                placeholder="01"
+                                inputmode="numeric"
+                                pattern="[0-9]{1,2}"
+                                maxlength="2"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                    </div>
 
-        <div class="manual-number-group">
-            <label for="childNumberInput">Child Number</label>
+                    <div class="manual-number-group">
+                        <label for="childNumberInput">Child Number</label>
 
-            <div class="manual-number-input">
-                <span>C</span>
+                        <div class="manual-number-input">
+                            <span>C</span>
 
-                <input
-                    type="text"
-                    id="childNumberInput"
-                    placeholder="01"
-                    inputmode="numeric"
-                    pattern="[0-9]{1,2}"
-                    maxlength="2"
-                    autocomplete="off"
-                    required
-                >
-            </div>
-        </div>
+                            <input
+                                type="text"
+                                id="childNumberInput"
+                                placeholder="01"
+                                inputmode="numeric"
+                                pattern="[0-9]{1,2}"
+                                maxlength="2"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                    </div>
 
-    </div>
+                </div>
 
-    <input type="hidden" id="qrInput">
+                <input type="hidden" id="qrInput">
 
-    <button type="submit" class="primary">
-        Find Child
-    </button>
+                <button type="submit" class="primary">
+                    Find Child
+                </button>
 
-</form>
+            </form>
 
             <div id="message" class="message"></div>
 
         </section>
+
 
         <!-- CHILD INFORMATION -->
 
@@ -593,7 +678,9 @@
                         <strong>Child Attendance</strong>
                         <span class="status" id="attendanceStatus"></span>
                     </div>
-                    <button id="attendanceButton" class="success">Mark Child Present</button>
+                    <button id="attendanceButton" class="success">
+                        Mark Child Present
+                    </button>
                 </div>
 
                 <div class="activity">
@@ -601,7 +688,9 @@
                         <strong>Child Refreshments</strong>
                         <span class="status" id="refreshmentStatus"></span>
                     </div>
-                    <button id="refreshmentButton" class="success">Mark Child Refreshments Given</button>
+                    <button id="refreshmentButton" class="success">
+                        Mark Child Refreshments Given
+                    </button>
                 </div>
 
                 <div class="activity">
@@ -609,34 +698,38 @@
                         <strong>Child Lunch</strong>
                         <span class="status" id="lunchStatus"></span>
                     </div>
-                    <button id="lunchButton" class="success">Mark Child Lunch Given</button>
+                    <button id="lunchButton" class="success">
+                        Mark Child Lunch Given
+                    </button>
                 </div>
 
-                <h3 class="activity-section-title">Guardian Activities</h3>
 
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Guardian Attendance</strong>
-                        <span class="status" id="guardian_attendanceStatus"></span>
+                <!-- DYNAMIC GUARDIAN SECTION -->
+
+                <div class="guardian-section">
+
+                    <div class="guardian-section-heading">
+
+                        <h3>Guardian Activities</h3>
+
+                        <button
+                            type="button"
+                            class="add-guardian-button"
+                            id="addGuardianButton"
+                        >
+                            + Add Another Guardian
+                        </button>
+
                     </div>
-                    <button id="guardian_attendanceButton" class="success">Mark Guardian Present</button>
+
+                    <p class="guardian-count" id="guardianCount">
+                        1 guardian registered
+                    </p>
+
+                    <div id="guardianList"></div>
+
                 </div>
 
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Guardian Refreshments</strong>
-                        <span class="status" id="guardian_refreshmentStatus"></span>
-                    </div>
-                    <button id="guardian_refreshmentButton" class="success">Mark Guardian Refreshments Given</button>
-                </div>
-
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Guardian Lunch</strong>
-                        <span class="status" id="guardian_lunchStatus"></span>
-                    </div>
-                    <button id="guardian_lunchButton" class="success">Mark Guardian Lunch Given</button>
-                </div>
 
                 <button id="scanNext" class="primary">
                     Scan Next Child
@@ -649,51 +742,46 @@
     </div>
 
 
+    <!-- EXPORT ACTIVITY REPORTS -->
 
-<!-- ========================================
-     EXPORT ACTIVITY REPORTS
-======================================== -->
+    <section class="export-panel">
 
-<section class="export-panel">
+        <h2>Export Tournament Records</h2>
 
-    <h2>Export Tournament Records</h2>
+        <p>
+            Download child and individual guardian attendance,
+            refreshments and lunch records as an Excel or CSV spreadsheet.
+        </p>
 
-    <p>
-        Download separate child and guardian attendance, refreshments and lunch records
-        as an Excel or CSV spreadsheet.
-    </p>
+        <div class="export-controls">
 
-    <div class="export-controls">
+            <select id="exportDivision">
 
-        <select id="exportDivision">
+                <option value="">
+                    All Divisions - 200 Children
+                </option>
 
-            <option value="">
-                All Divisions - 200 Children
-            </option>
+            </select>
 
-        </select>
+            <button
+                type="button"
+                class="export-excel"
+                id="exportExcel"
+            >
+                Export Excel
+            </button>
 
-        <button
-            type="button"
-            class="export-excel"
-            id="exportExcel">
+            <button
+                type="button"
+                class="export-csv"
+                id="exportCsv"
+            >
+                Export CSV
+            </button>
 
-            Export Excel
+        </div>
 
-        </button>
-
-        <button
-            type="button"
-            class="export-csv"
-            id="exportCsv">
-
-            Export CSV
-
-        </button>
-
-    </div>
-
-</section>
+    </section>
 
 
     <!-- DIVISION-WISE REPORT -->
@@ -712,8 +800,8 @@
 
     </section>
 
-
 </div>
+
 
 <script>
 
@@ -731,6 +819,7 @@ let currentChild = null;
 let html5QrCode = null;
 let cameraRunning = false;
 let lookupInProgress = false;
+let guardianRequestInProgress = false;
 
 const messageBox = document.getElementById('message');
 
@@ -763,41 +852,40 @@ async function loadStats() {
     try {
 
         const response = await fetch('/dashboard-stats', {
-
             headers: {
                 'Accept': 'application/json'
             }
-
         });
 
         if (!response.ok) {
-
             throw new Error('Dashboard request failed: ' + response.status);
-
         }
 
         const stats = await response.json();
 
         document.getElementById('totalChildren').textContent =
-            stats.total_children;
+            stats.total_children ?? 0;
+
+        document.getElementById('totalGuardians').textContent =
+            stats.total_guardians ?? 0;
 
         document.getElementById('attendanceCount').textContent =
-            stats.attendance;
+            stats.attendance ?? 0;
 
         document.getElementById('guardianAttendanceCount').textContent =
-    stats.guardian_attendance;
+            stats.guardian_attendance ?? 0;
 
         document.getElementById('refreshmentCount').textContent =
-            stats.refreshments;
+            stats.refreshments ?? 0;
 
         document.getElementById('lunchCount').textContent =
-            stats.lunches;
+            stats.lunches ?? 0;
 
         document.getElementById('guardianRefreshmentCount').textContent =
-            stats.guardian_refreshments;
+            stats.guardian_refreshments ?? 0;
 
         document.getElementById('guardianLunchCount').textContent =
-            stats.guardian_lunches;
+            stats.guardian_lunches ?? 0;
 
         renderDivisionReport(stats.divisions);
 
@@ -820,111 +908,100 @@ async function loadStats() {
 function renderDivisionReport(divisions) {
 
     const grid = document.getElementById('divisionGrid');
-
     const summary = document.getElementById('divisionSummary');
 
     grid.replaceChildren();
 
     if (!Array.isArray(divisions)) {
-
         summary.textContent = 'Division data is unavailable.';
-
         return;
-
     }
 
+    // Populate export dropdown and preserve selection.
 
-// Populate the export division dropdown.
-// Preserve the user's current selection during dashboard refresh.
+    const exportDivision = document.getElementById('exportDivision');
+    const previousSelection = exportDivision.value;
 
-const exportDivision = document.getElementById('exportDivision');
+    exportDivision.replaceChildren();
 
-const previousSelection = exportDivision.value;
+    const allOption = document.createElement('option');
 
-exportDivision.replaceChildren();
+    allOption.value = '';
+    allOption.textContent = 'All Divisions';
 
-const allOption = document.createElement('option');
+    exportDivision.appendChild(allOption);
 
-allOption.value = '';
-allOption.textContent = 'All Divisions - 200 Children';
+    divisions.forEach(division => {
 
-exportDivision.appendChild(allOption);
+        const option = document.createElement('option');
 
-divisions.forEach(division => {
+        option.value = division.id;
 
-    const option = document.createElement('option');
+        option.textContent =
+            `Division ${String(division.division_number).padStart(2, '0')} - ${division.division_name}`;
 
-    option.value = division.id;
+        exportDivision.appendChild(option);
 
-    option.textContent =
-        `Division ${String(division.division_number).padStart(2, '0')} - ${division.division_name}`;
+    });
 
-    exportDivision.appendChild(option);
-
-});
-
-exportDivision.value = previousSelection;
+    exportDivision.value = previousSelection;
 
 
     const totalChildren = divisions.reduce(
-
         (sum, division) => sum + Number(division.children_count || 0),
-
         0
+    );
 
+    const totalGuardians = divisions.reduce(
+        (sum, division) => sum + Number(division.guardians_count || 0),
+        0
     );
 
     summary.textContent =
-        `${divisions.length} divisions | ${totalChildren} children`;
+        `${divisions.length} divisions | ${totalChildren} children | ${totalGuardians} guardians`;
+
 
     function addProgress(card, label, count, total, className = '') {
 
         const percentage = total > 0
-            ? Math.round((count / total) * 100)
+            ? Math.min(100, Math.round((count / total) * 100))
             : 0;
 
         const row = document.createElement('div');
-
         row.className = 'progress-row';
 
         const labelRow = document.createElement('div');
-
         labelRow.className = 'progress-label';
 
         const name = document.createElement('span');
-
         name.textContent = label;
 
         const value = document.createElement('strong');
-
         value.textContent = `${count}/${total} (${percentage}%)`;
 
         labelRow.append(name, value);
 
         const track = document.createElement('div');
-
         track.className = 'progress-track';
 
         const fill = document.createElement('div');
-
         fill.className = 'progress-fill ' + className;
-
         fill.style.width = percentage + '%';
 
         track.appendChild(fill);
-
         row.append(labelRow, track);
 
         card.appendChild(row);
 
     }
 
+
     divisions.forEach(division => {
 
-        const total = Number(division.children_count || 0);
+        const childTotal = Number(division.children_count || 0);
+        const guardianTotal = Number(division.guardians_count || 0);
 
         const card = document.createElement('div');
-
         card.className = 'division-card';
 
         const heading = document.createElement('h3');
@@ -934,26 +1011,21 @@ exportDivision.value = previousSelection;
 
         card.appendChild(heading);
 
+
+        // Child activities use the number of children.
+
         addProgress(
             card,
             'Child Attendance',
             Number(division.attendance_count || 0),
-            total
+            childTotal
         );
-
-        addProgress(
-    card,
-    'Guardian Attendance',
-    Number(division.guardian_attendance_count || 0),
-    total,
-    'guardian'
-);
 
         addProgress(
             card,
             'Child Refreshments',
             Number(division.refreshment_count || 0),
-            total,
+            childTotal,
             'refreshment'
         );
 
@@ -961,15 +1033,26 @@ exportDivision.value = previousSelection;
             card,
             'Child Lunch',
             Number(division.lunch_count || 0),
-            total,
+            childTotal,
             'lunch'
+        );
+
+
+        // Guardian activities use the actual number of guardians.
+
+        addProgress(
+            card,
+            'Guardian Attendance',
+            Number(division.guardian_attendance_count || 0),
+            guardianTotal,
+            'guardian'
         );
 
         addProgress(
             card,
             'Guardian Refreshments',
             Number(division.guardian_refreshment_count || 0),
-            total,
+            guardianTotal,
             'refreshment'
         );
 
@@ -977,7 +1060,7 @@ exportDivision.value = previousSelection;
             card,
             'Guardian Lunch',
             Number(division.guardian_lunch_count || 0),
-            total,
+            guardianTotal,
             'lunch'
         );
 
@@ -1007,19 +1090,13 @@ async function findChild(qrCode) {
             method: 'POST',
 
             headers: {
-
                 'Content-Type': 'application/json',
-
                 'Accept': 'application/json',
-
                 'X-CSRF-TOKEN': csrfToken
-
             },
 
             body: JSON.stringify({
-
                 qr_code: qrCode.trim()
-
             })
 
         });
@@ -1031,9 +1108,7 @@ async function findChild(qrCode) {
             currentChild = null;
 
             document.getElementById('childCard').style.display = 'none';
-
             document.getElementById('scanNext').style.display = 'none';
-
             document.getElementById('emptyMessage').style.display = 'block';
 
             showMessage(
@@ -1047,14 +1122,19 @@ async function findChild(qrCode) {
 
         currentChild = result.child;
 
+        // Ensure the guardian collection exists.
+
+        if (!Array.isArray(currentChild.guardians)) {
+            currentChild.guardians = [];
+        }
+
         displayChild();
 
         showMessage('Child found successfully.', 'ok');
 
         document.getElementById('qrInput').value = '';
-
-document.getElementById('divisionNumber').value = '';
-document.getElementById('childNumberInput').value = '';
+        document.getElementById('divisionNumber').value = '';
+        document.getElementById('childNumberInput').value = '';
 
     } catch (error) {
 
@@ -1080,9 +1160,7 @@ function displayChild() {
     const child = currentChild;
 
     document.getElementById('emptyMessage').style.display = 'none';
-
     document.getElementById('childCard').style.display = 'block';
-
     document.getElementById('scanNext').style.display = 'inline-block';
 
     document.getElementById('childName').textContent =
@@ -1097,26 +1175,24 @@ function displayChild() {
     document.getElementById('qrValue').textContent =
         'QR Code: ' + child.qr_code;
 
-    updateActivityDisplay('attendance');
+    updateChildActivityDisplay('attendance');
+    updateChildActivityDisplay('refreshment');
+    updateChildActivityDisplay('lunch');
 
-    updateActivityDisplay('guardian_attendance');
-
-    updateActivityDisplay('refreshment');
-
-    updateActivityDisplay('lunch');
-    updateActivityDisplay('guardian_refreshment');
-    updateActivityDisplay('guardian_lunch');
+    renderGuardians();
 
 }
 
 
 // ========================================
-// UPDATE ACTIVITY BUTTON DISPLAY
+// CHILD ACTIVITY BUTTON DISPLAY
 // ========================================
 
-function updateActivityDisplay(activity) {
+function updateChildActivityDisplay(activity) {
 
-    const status = currentChild[activity];
+    if (!currentChild) return;
+
+    const status = Boolean(currentChild[activity]);
 
     const statusElement = document.getElementById(
         activity + 'Status'
@@ -1126,39 +1202,29 @@ function updateActivityDisplay(activity) {
         activity + 'Button'
     );
 
-    if (status) {
+    const labels = {
+        attendance: {
+            completed: 'Undo Child Present',
+            pending: 'Mark Child Present'
+        },
+        refreshment: {
+            completed: 'Undo Child Refreshments',
+            pending: 'Mark Child Refreshments Given'
+        },
+        lunch: {
+            completed: 'Undo Child Lunch',
+            pending: 'Mark Child Lunch Given'
+        }
+    };
 
-        statusElement.textContent = 'Completed';
+    statusElement.textContent = status ? 'Completed' : 'Not completed';
 
-        const labels = {
-            attendance: 'Undo Child Present',
-            guardian_attendance: 'Undo Guardian Present',
-            refreshment: 'Undo Child Refreshments',
-            lunch: 'Undo Child Lunch',
-            guardian_refreshment: 'Undo Guardian Refreshments',
-            guardian_lunch: 'Undo Guardian Lunch'
-        };
-        button.textContent = labels[activity] || 'Undo';
+    button.textContent = status
+        ? labels[activity].completed
+        : labels[activity].pending;
 
-        button.className = 'danger';
+    button.className = status ? 'danger' : 'success';
 
-    } else {
-
-        statusElement.textContent = 'Not completed';
-
-        const labels = {
-            attendance: 'Mark Child Present',
-            guardian_attendance: 'Mark Guardian Present',
-            refreshment: 'Mark Child Refreshments Given',
-            lunch: 'Mark Child Lunch Given',
-            guardian_refreshment: 'Mark Guardian Refreshments Given',
-            guardian_lunch: 'Mark Guardian Lunch Given'
-        };
-        button.textContent = labels[activity] || 'Mark';
-
-        button.className = 'success';
-
-    }
 }
 
 
@@ -1174,17 +1240,12 @@ async function updateActivity(activity) {
 
     if (button.disabled) return;
 
-    const currentStatus = currentChild[activity];
-
-    // Confirmation before undoing an activity.
+    const currentStatus = Boolean(currentChild[activity]);
 
     if (currentStatus) {
 
         const confirmed = confirm(
-
-            `Are you sure you want to undo ${activity} for ` +
-            `${currentChild.qr_code}?`
-
+            `Are you sure you want to undo ${activity} for ${currentChild.qr_code}?`
         );
 
         if (!confirmed) return;
@@ -1198,54 +1259,40 @@ async function updateActivity(activity) {
     try {
 
         const response = await fetch(
-
             `/children/${currentChild.id}/activity/${activity}`,
-
             {
-
                 method: 'PATCH',
-
                 headers: {
-
                     'Content-Type': 'application/json',
-
                     'Accept': 'application/json',
-
                     'X-CSRF-TOKEN': csrfToken
-
                 },
-
                 body: JSON.stringify({
-
                     status: newStatus
-
                 })
-
             }
-
         );
 
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-
-            throw new Error(
-                result.message || 'Update failed.'
-            );
-
+            throw new Error(result.message || 'Update failed.');
         }
 
-        currentChild[activity] = result.status;
+        currentChild[activity] =
+            typeof result.status === 'boolean'
+                ? result.status
+                : newStatus;
 
-        updateActivityDisplay(activity);
+        updateChildActivityDisplay(activity);
 
-        showMessage(result.message, 'ok');
+        showMessage(result.message || 'Child activity updated.', 'ok');
 
         await loadStats();
 
     } catch (error) {
 
-        console.error('Activity update failed:', error);
+        console.error('Child activity update failed:', error);
 
         showMessage(error.message, 'error');
 
@@ -1256,6 +1303,439 @@ async function updateActivity(activity) {
     }
 
 }
+
+
+// ========================================
+// GUARDIAN FIELD CONFIGURATION
+// ========================================
+
+const guardianActivities = {
+
+    attendance: {
+        field: 'attendance_is_present',
+        title: 'Guardian Attendance',
+        pending: 'Mark Guardian Present',
+        completed: 'Undo Guardian Attendance'
+    },
+
+    refreshment: {
+        field: 'refreshment_is_given',
+        title: 'Guardian Refreshments',
+        pending: 'Mark Guardian Refreshments Given',
+        completed: 'Undo Guardian Refreshments'
+    },
+
+    lunch: {
+        field: 'lunch_is_given',
+        title: 'Guardian Lunch',
+        pending: 'Mark Guardian Lunch Given',
+        completed: 'Undo Guardian Lunch'
+    }
+
+};
+
+
+// ========================================
+// RENDER ALL GUARDIANS
+// ========================================
+
+
+function renderGuardians() {
+
+    if (!currentChild) return;
+
+    const guardianList = document.getElementById('guardianList');
+
+    guardianList.replaceChildren();
+
+    const guardians = currentChild.guardians || [];
+
+    document.getElementById('guardianCount').textContent =
+        `${guardians.length} ${guardians.length === 1 ? 'guardian' : 'guardians'} registered`;
+
+    if (guardians.length === 0) {
+
+        const empty = document.createElement('p');
+
+        empty.className = 'guardian-empty';
+        empty.textContent = 'No guardians registered for this child.';
+
+        guardianList.appendChild(empty);
+
+    }
+
+    guardians.forEach(guardian => {
+
+        const card = document.createElement('div');
+
+        card.className = 'guardian-card';
+        card.dataset.guardianId = guardian.id;
+
+        const heading = document.createElement('h4');
+
+        heading.textContent = `Guardian ${guardian.guardian_number}`;
+
+        card.appendChild(heading);
+
+        Object.entries(guardianActivities).forEach(([activity, config]) => {
+
+            const row = document.createElement('div');
+
+            row.className = 'activity';
+
+            const info = document.createElement('div');
+
+            info.className = 'activity-info';
+
+            const title = document.createElement('strong');
+
+            title.textContent = config.title;
+
+            const status = document.createElement('span');
+
+            status.className = 'status';
+            status.id = `guardian-${guardian.id}-${activity}-status`;
+
+            const completed = Boolean(guardian[config.field]);
+
+            status.textContent = completed
+                ? 'Completed'
+                : 'Not completed';
+
+            info.append(title, status);
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+
+            button.className = completed ? 'danger' : 'success';
+
+            button.textContent = completed
+                ? config.completed
+                : config.pending;
+
+            button.addEventListener('click', () => {
+                updateGuardianActivity(guardian.id, activity, button);
+            });
+
+            row.append(info, button);
+
+            card.appendChild(row);
+
+        });
+
+        // Check whether any guardian activity is completed.
+
+        const hasCompletedActivity =
+            Boolean(guardian.attendance_is_present) ||
+            Boolean(guardian.refreshment_is_given) ||
+            Boolean(guardian.lunch_is_given);
+
+        // Create Remove Guardian button.
+
+        const removeButton = document.createElement('button');
+
+        removeButton.type = 'button';
+
+        removeButton.className = 'remove-guardian-button';
+
+        removeButton.textContent = 'Remove Guardian';
+
+        removeButton.disabled = hasCompletedActivity;
+
+        if (hasCompletedActivity) {
+
+            removeButton.title =
+                'Cannot remove a guardian with completed activities.';
+
+        }
+
+        removeButton.addEventListener('click', () => {
+            removeGuardian(guardian.id, removeButton);
+        });
+
+        card.appendChild(removeButton);
+
+        guardianList.appendChild(card);
+
+    });
+
+}
+
+
+
+
+// ========================================
+// ADD ANOTHER GUARDIAN
+// ========================================
+
+async function addGuardian() {
+
+    if (!currentChild || guardianRequestInProgress) return;
+
+    const button = document.getElementById('addGuardianButton');
+
+    guardianRequestInProgress = true;
+
+    button.disabled = true;
+    button.textContent = 'Adding Guardian...';
+
+    try {
+
+        const response = await fetch(
+            `/children/${currentChild.id}/guardians`,
+            {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Unable to add guardian.');
+        }
+
+        if (!result.guardian) {
+            throw new Error('The server did not return the new guardian record.');
+        }
+
+        // Add the newly created guardian to the current child.
+
+        currentChild.guardians.push(result.guardian);
+
+        // Sort by guardian number.
+
+        currentChild.guardians.sort(
+            (a, b) => Number(a.guardian_number) - Number(b.guardian_number)
+        );
+
+        renderGuardians();
+
+        showMessage(
+            result.message || 'Another guardian has been added successfully.',
+            'ok'
+        );
+
+        await loadStats();
+
+    } catch (error) {
+
+        console.error('Adding guardian failed:', error);
+
+        showMessage(error.message, 'error');
+
+    } finally {
+
+        guardianRequestInProgress = false;
+
+        button.disabled = false;
+        button.textContent = '+ Add Another Guardian';
+
+    }
+
+}
+
+
+// ========================================
+// REMOVE GUARDIAN
+// ========================================
+
+async function removeGuardian(guardianId, button) {
+
+    if (!currentChild || button.disabled) return;
+
+    const guardian = currentChild.guardians.find(
+        item => Number(item.id) === Number(guardianId)
+    );
+
+    if (!guardian) {
+        showMessage('Guardian record not found.', 'error');
+        return;
+    }
+
+    // Final client-side safety check.
+
+    const hasCompletedActivity =
+        Boolean(guardian.attendance_is_present) ||
+        Boolean(guardian.refreshment_is_given) ||
+        Boolean(guardian.lunch_is_given);
+
+    if (hasCompletedActivity) {
+
+        showMessage(
+            'This guardian cannot be removed because an activity has been completed.',
+            'error'
+        );
+
+        return;
+    }
+
+    // Ask for confirmation.
+
+    const confirmed = confirm(
+        `Are you sure you want to permanently remove Guardian ${guardian.guardian_number} from ${currentChild.qr_code}?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    const childId = currentChild.id;
+
+    button.disabled = true;
+    button.textContent = 'Removing...';
+
+    try {
+
+        const response = await fetch(
+            `/children/${childId}/guardians/${guardianId}`,
+            {
+                method: 'DELETE',
+
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'Unable to remove guardian.'
+            );
+        }
+
+        // Update the currently displayed child only
+        // if the user has not scanned another child.
+
+        if (currentChild && Number(currentChild.id) === Number(childId)) {
+
+            currentChild.guardians =
+                currentChild.guardians.filter(
+                    item => Number(item.id) !== Number(guardianId)
+                );
+
+            renderGuardians();
+
+            showMessage(result.message, 'ok');
+
+        }
+
+        // Refresh dashboard and division statistics.
+
+        await loadStats();
+
+    } catch (error) {
+
+        console.error('Removing guardian failed:', error);
+
+        showMessage(error.message, 'error');
+
+        button.disabled = false;
+        button.textContent = 'Remove Guardian';
+
+    }
+
+}
+
+
+
+// ========================================
+// UPDATE INDIVIDUAL GUARDIAN ACTIVITY
+// ========================================
+
+async function updateGuardianActivity(guardianId, activity, button) {
+
+    if (!currentChild || button.disabled) return;
+
+    const guardian = currentChild.guardians.find(
+        item => Number(item.id) === Number(guardianId)
+    );
+
+    if (!guardian) {
+
+        showMessage('Guardian record not found.', 'error');
+
+        return;
+
+    }
+
+    const config = guardianActivities[activity];
+
+    const currentStatus = Boolean(guardian[config.field]);
+
+    if (currentStatus) {
+
+        const confirmed = confirm(
+            `Are you sure you want to undo ${config.title} for Guardian ${guardian.guardian_number} of ${currentChild.qr_code}?`
+        );
+
+        if (!confirmed) return;
+
+    }
+
+    const newStatus = !currentStatus;
+
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            `/children/${currentChild.id}/guardians/${guardianId}/activity/${activity}`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Guardian activity update failed.');
+        }
+
+        guardian[config.field] =
+            typeof result.status === 'boolean'
+                ? result.status
+                : newStatus;
+
+        renderGuardians();
+
+        showMessage(
+            result.message || `${config.title} updated for Guardian ${guardian.guardian_number}.`,
+            'ok'
+        );
+
+        await loadStats();
+
+    } catch (error) {
+
+        console.error('Guardian activity update failed:', error);
+
+        showMessage(error.message, 'error');
+
+    } finally {
+
+        // Re-rendering replaces the original button.
+        // The new button is enabled automatically.
+
+        renderGuardians();
+
+    }
+
+}
+
 
 // ========================================
 // MANUAL QR CODE ENTRY
@@ -1273,36 +1753,49 @@ document.getElementById('manualForm').addEventListener(
         const divisionNumber = divisionInput.value.trim();
         const childNumber = childInput.value.trim();
 
-        // Validate division number.
         if (!/^\d{1,2}$/.test(divisionNumber)) {
+
             showMessage('Enter a valid division number.', 'error');
+
             divisionInput.focus();
+
             return;
+
         }
 
-        // Validate child number.
         if (!/^\d{1,2}$/.test(childNumber)) {
+
             showMessage('Enter a valid child number.', 'error');
+
             childInput.focus();
+
             return;
+
         }
 
         const division = Number(divisionNumber);
         const child = Number(childNumber);
 
         if (division < 1 || division > 25) {
+
             showMessage('Division number must be between 01 and 25.', 'error');
+
             divisionInput.focus();
+
             return;
+
         }
 
         if (child < 1 || child > 8) {
+
             showMessage('Child number must be between 01 and 08.', 'error');
+
             childInput.focus();
+
             return;
+
         }
 
-        // Automatically construct the complete QR code.
         const qrCode =
             'KFHI-D' +
             String(division).padStart(2, '0') +
@@ -1318,46 +1811,32 @@ document.getElementById('manualForm').addEventListener(
 
 
 // ========================================
-// ACTIVITY BUTTON EVENTS
+// CHILD ACTIVITY BUTTON EVENTS
 // ========================================
 
 document.getElementById('attendanceButton').addEventListener(
-
     'click',
-
     () => updateActivity('attendance')
-
-);
-
-document.getElementById('guardian_attendanceButton').addEventListener(
-    'click',
-    () => updateActivity('guardian_attendance')
 );
 
 document.getElementById('refreshmentButton').addEventListener(
-
     'click',
-
     () => updateActivity('refreshment')
-
 );
 
 document.getElementById('lunchButton').addEventListener(
-
     'click',
-
     () => updateActivity('lunch')
-
 );
 
-document.getElementById('guardian_refreshmentButton').addEventListener(
-    'click',
-    () => updateActivity('guardian_refreshment')
-);
 
-document.getElementById('guardian_lunchButton').addEventListener(
+// ========================================
+// ADD GUARDIAN BUTTON EVENT
+// ========================================
+
+document.getElementById('addGuardianButton').addEventListener(
     'click',
-    () => updateActivity('guardian_lunch')
+    addGuardian
 );
 
 
@@ -1366,9 +1845,7 @@ document.getElementById('guardian_lunchButton').addEventListener(
 // ========================================
 
 document.getElementById('scanNext').addEventListener(
-
     'click',
-
     function() {
 
         currentChild = null;
@@ -1381,15 +1858,15 @@ document.getElementById('scanNext').addEventListener(
 
         document.getElementById('qrInput').value = '';
 
-document.getElementById('divisionNumber').value = '';
-document.getElementById('childNumberInput').value = '';
+        document.getElementById('divisionNumber').value = '';
+
+        document.getElementById('childNumberInput').value = '';
 
         hideMessage();
 
         document.getElementById('qrInput').focus();
 
     }
-
 );
 
 
@@ -1426,14 +1903,11 @@ async function startCamera() {
             { facingMode: 'environment' },
 
             {
-
                 fps: 10,
-
                 qrbox: {
                     width: 250,
                     height: 250
                 }
-
             },
 
             async (decodedText) => {
@@ -1512,19 +1986,13 @@ async function stopCamera() {
 // ========================================
 
 document.getElementById('startCamera').addEventListener(
-
     'click',
-
     startCamera
-
 );
 
 document.getElementById('stopCamera').addEventListener(
-
     'click',
-
     stopCamera
-
 );
 
 
@@ -1543,9 +2011,7 @@ function exportActivities(format) {
     params.set('format', format);
 
     if (divisionId) {
-
         params.set('division_id', divisionId);
-
     }
 
     const exportUrl =
@@ -1556,26 +2022,22 @@ function exportActivities(format) {
 }
 
 
-// Excel export button
+// Excel export button.
 
 document.getElementById('exportExcel').addEventListener(
     'click',
     function() {
-
         exportActivities('xlsx');
-
     }
 );
 
 
-// CSV export button
+// CSV export button.
 
 document.getElementById('exportCsv').addEventListener(
     'click',
     function() {
-
         exportActivities('csv');
-
     }
 );
 
@@ -1590,7 +2052,6 @@ loadStats();
 // Refresh dashboard every 10 seconds.
 
 setInterval(loadStats, 10000);
-
 
 </script>
 
