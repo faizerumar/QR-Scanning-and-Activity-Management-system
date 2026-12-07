@@ -1,59 +1,306 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KFHI Volleyball QR Scanning and Activity Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel web application for managing child participants and guardians during the KFHI volleyball tournament. The system provides QR-code scanning, attendance and meal tracking, guardian management, live division reports, printable QR cards, and spreadsheet exports.
 
-## About Laravel
+## Key Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Scan child QR codes with a device camera or enter a Division and Child number manually.
+- Display child, division, QR, attendance, refreshment, and lunch information.
+- Mark or undo child attendance, refreshments, and lunch.
+- Register additional guardians for a child.
+- Track attendance, refreshments, and lunch separately for each guardian.
+- Prevent removal of guardians that already have completed activities.
+- View live tournament totals and division-wise progress.
+- Export tournament activity records to Excel (`.xlsx`) or CSV.
+- Generate QR-code image files for every registered child.
+- Generate an A4 PDF containing eight QR cards for each division.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tournament Structure
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The seeded database contains:
 
-## Learning Laravel
+- 25 divisions
+- 8 children per division
+- 200 children in total
+- A unique QR code for each child
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+QR codes use the format:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```text
+KFHI-DXX-CXX
+```
 
-## Laravel Sponsors
+Example: `KFHI-D01-C08` identifies Division 01, Child 08.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Activity Dashboard
 
-### Premium Partners
+The dashboard tracks separate totals for children and guardians:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Child attendance
+- Guardian attendance
+- Child refreshments
+- Guardian refreshments
+- Child lunch
+- Guardian lunch
 
-## Contributing
+The division report shows completion counts and progress percentages for all six activity categories.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Technology Stack
 
-## Code of Conduct
+- PHP 8.2 or newer
+- Laravel 12
+- SQLite by default
+- Blade templates
+- Tailwind CSS 4 and Vite
+- JavaScript
+- html5-qrcode 2.3.8 for browser camera scanning
+- Maatwebsite/Laravel Excel for Excel and CSV exports
+- DomPDF for division QR PDF generation
+- BaconQrCode for SVG QR-code generation
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Requirements
 
-## Security Vulnerabilities
+- PHP 8.2+
+- Composer 2
+- Node.js 18+ and npm
+- A supported database driver
+- Camera access in a secure browser context (`localhost` or HTTPS)
+- One of:
+  - SQLite (recommended for local use)
+  - MySQL/MariaDB
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Required PHP extensions depend on the selected database and export features, but commonly include:
 
-## License
+- `pdo_sqlite` or `pdo_mysql`
+- `mbstring`
+- `openssl`
+- `fileinfo`
+- `gd` or `imagick`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Installation
+
+From the project directory:
+
+```powershell
+composer install
+npm install
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+Create the SQLite database file on Windows:
+
+```powershell
+New-Item -ItemType File -Path database\database.sqlite -Force
+```
+
+The default `.env.example` already uses SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Run all migrations and seed the divisions, children, and initial activity records:
+
+```powershell
+php artisan migrate --seed
+```
+
+Create the public storage link:
+
+```powershell
+php artisan storage:link
+```
+
+Build frontend assets:
+
+```powershell
+npm run build
+```
+
+Start the application:
+
+```powershell
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000` in a browser.
+
+For development with hot asset reloading, run Vite in a separate terminal:
+
+```powershell
+npm run dev
+```
+
+## Generating QR Codes
+
+Generate the SVG QR-code file for every child:
+
+```powershell
+php artisan qrcodes:generate
+```
+
+Generated files are stored in:
+
+```text
+storage/app/public/qrcodes
+```
+
+The public URLs are available through `storage/qrcodes/<QR-CODE>.svg` after `php artisan storage:link`.
+
+## Generating Division QR PDFs
+
+QR PDF generation requires each division to contain exactly eight children and requires the child QR SVG files to exist first.
+
+```powershell
+php artisan qrcodes:generate
+php artisan division-pdfs:generate
+```
+
+Generated PDFs are stored in:
+
+```text
+storage/app/public/division-pdfs
+```
+
+Each PDF is one A4 page divided into two columns and four rows, containing eight printable QR cards.
+
+## Using the Scanner
+
+### Camera Scanning
+
+1. Open the application in a supported browser.
+2. Select **Start Camera**.
+3. Allow camera permission.
+4. Point the rear camera at a child QR card.
+5. The scanner stops after a successful match and loads the child's details.
+6. Update child or guardian activities from the activity panel.
+
+The browser camera library uses the device's rear-facing camera by default.
+
+### Manual Entry
+
+1. Enter a division number from `01` to `25`.
+2. Enter a child number from `01` to `08`.
+3. Select **Find Child**.
+
+The application constructs the same QR-code identifier used by the camera scanner.
+
+## Managing Guardians
+
+Every child may have multiple numbered guardian records.
+
+- **Add Another Guardian** creates the next guardian number.
+- Guardian activity buttons update attendance, refreshments, and lunch independently.
+- Undo actions reset a guardian activity and clear its completion timestamp.
+- A guardian can be removed only while all three guardian activities are incomplete.
+- Guardian activity updates are protected by database transactions and row locking.
+
+## Exporting Records
+
+The export panel supports:
+
+- Export by division or all divisions
+- Excel (`.xlsx`) download
+- CSV download
+
+Exports contain division, child, QR-code, child activity, and guardian activity fields. Files use timestamped names such as:
+
+```text
+kfhi-activity-report-all-divisions-20261207-153801.xlsx
+kfhi-activity-report-division-01-20261207-153801.csv
+```
+
+## Database Schema
+
+Main tables:
+
+| Table | Purpose |
+| --- | --- |
+| `divisions` | Division number and name |
+| `children` | Child number, name, division, and unique QR code |
+| `attendance` | Child attendance and legacy guardian fields |
+| `refreshments` | Child refreshments and legacy guardian fields |
+| `lunches` | Child lunch and legacy guardian fields |
+| `child_guardians` | Individual guardian activity records |
+
+Key behavior:
+
+- Each child belongs to one division.
+- QR codes are unique.
+- A child number is unique within a division.
+- A guardian number is unique within a child's guardian list.
+- Activity timestamps are stored when a status is marked complete and cleared when it is undone.
+- Removing a child cascades its attendance, refreshment, lunch, and guardian records.
+
+## Useful Commands
+
+```powershell
+# Clear cached configuration
+php artisan optimize:clear
+
+# Run migrations
+php artisan migrate
+
+# Reset and seed local data
+php artisan migrate:fresh --seed
+
+# Start the Laravel server
+php artisan serve
+
+# Build frontend assets
+npm run build
+
+# Start Vite
+npm run dev
+
+# Generate child QR SVG files
+php artisan qrcodes:generate
+
+# Generate division QR PDFs
+php artisan division-pdfs:generate
+
+# Run tests
+php artisan test
+```
+
+## MySQL Configuration
+
+To use MySQL or MariaDB, update `.env` with the database connection details:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=volleyball_qr
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the database, then run:
+
+```powershell
+php artisan migrate --seed
+```
+
+## Production Notes
+
+- Configure `.env` with `APP_ENV=production` and `APP_DEBUG=false`.
+- Set a strong `APP_KEY` and secure database credentials.
+- Build assets before deployment: `npm run build`.
+- Configure the web server document root as `public/`.
+- Create a scheduled backup for the database.
+- Enable HTTPS for reliable camera and secure-browser access.
+- Run `php artisan optimize` after deployment.
+- Ensure `storage/` and `bootstrap/cache/` are writable.
+- Ensure `storage/app/public` is available through a public storage link.
+
+## Testing
+
+Run the project test suite:
+
+```powershell
+php artisan test
+```
+
+The existing Laravel test structure is in `tests/`; additional feature tests should cover QR lookup, activity updates, guardian restrictions, exports, and seed data.
