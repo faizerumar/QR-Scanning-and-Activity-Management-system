@@ -49,7 +49,7 @@ The division report shows completion counts and progress percentages for all six
 
 - PHP 8.2 or newer
 - Laravel 12
-- SQLite by default
+- MySQL/MariaDB through XAMPP
 - Blade templates
 - Tailwind CSS 4 and Vite
 - JavaScript
@@ -63,15 +63,13 @@ The division report shows completion counts and progress percentages for all six
 - PHP 8.2+
 - Composer 2
 - Node.js 18+ and npm
-- A supported database driver
+- XAMPP with Apache and MySQL/MariaDB running
 - Camera access in a secure browser context (`localhost` or HTTPS)
-- One of:
-  - SQLite (recommended for local use)
-  - MySQL/MariaDB
+- PHP MySQL extensions enabled
 
 Required PHP extensions depend on the selected database and export features, but commonly include:
 
-- `pdo_sqlite` or `pdo_mysql`
+- `pdo_mysql`
 - `mbstring`
 - `openssl`
 - `fileinfo`
@@ -88,16 +86,28 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-Create the SQLite database file on Windows:
+### Configure XAMPP MySQL
 
-```powershell
-New-Item -ItemType File -Path database\database.sqlite -Force
-```
-
-The default `.env.example` already uses SQLite:
+1. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+2. Open `http://localhost/phpmyadmin`.
+3. Create a database named `kfhi_volleyball`.
+4. Confirm the database settings in `.env`:
 
 ```env
-DB_CONNECTION=sqlite
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kfhi_volleyball
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+The default XAMPP MySQL username is usually `root` and the password is empty. If you changed the XAMPP MySQL password or created another database user, update `DB_USERNAME` and `DB_PASSWORD` accordingly.
+
+Clear cached configuration after changing `.env`:
+
+```powershell
+php artisan optimize:clear
 ```
 
 Run all migrations and seed the divisions, children, and initial activity records:
@@ -266,13 +276,13 @@ php artisan test
 
 ## MySQL Configuration
 
-To use MySQL or MariaDB, update `.env` with the database connection details:
+The application uses MySQL/MariaDB through XAMPP. Update `.env` with the database connection details:
 
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=volleyball_qr
+DB_DATABASE=kfhi_volleyball
 DB_USERNAME=root
 DB_PASSWORD=
 ```
