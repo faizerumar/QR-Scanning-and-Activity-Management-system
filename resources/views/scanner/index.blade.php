@@ -24,7 +24,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: auto;
         }
 
@@ -146,7 +146,7 @@
 
         .main-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
             gap: 18px;
             margin-bottom: 20px;
         }
@@ -280,9 +280,9 @@
         }
 
         .activity-section-title {
-            margin: 22px 0 4px;
-            padding-top: 12px;
-            border-top: 2px solid #e8edf3;
+            margin: 0px;
+            padding-top: 7px;
+            padding-bottom: 45px;
             font-size: 17px;
             color: #17365d;
         }
@@ -340,6 +340,40 @@
             margin-top: 15px;
         }
 
+
+        /* SIDE-BY-SIDE CHILD AND GUARDIAN ACTIVITIES */
+
+.activity-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.child-activities-panel,
+.guardian-section {
+    min-width: 0;
+}
+
+.activity-columns .guardian-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.activity-columns .activity {
+    align-items: flex-start;
+}
+
+.activity-columns .activity button {
+    max-width: 58%;
+}
+
+@media (max-width: 900px) {
+    .activity-columns {
+        grid-template-columns: 1fr;
+    }
+}
         /* GUARDIAN MANAGEMENT */
 
         .guardian-section {
@@ -370,7 +404,7 @@
         }
 
         .guardian-card {
-            border: 1px solid #ded4ed;
+            border: 1px solid #cadaef;
             background: #fcfaff;
             border-radius: 10px;
             padding: 15px;
@@ -380,7 +414,7 @@
         .guardian-card h4 {
             margin: 0 0 8px;
             font-size: 16px;
-            color: #69449a;
+            color: #1756a9;
         }
 
         .guardian-card .activity {
@@ -392,7 +426,7 @@
         }
 
         .add-guardian-button {
-            background: #8052b8;
+            background: #1756a9;
             color: white;
         }
 
@@ -669,67 +703,82 @@
 
                 </div>
 
-                <h2>Activity Management</h2>
+                
+<h2>Activity Management</h2>
 
-                <h3 class="activity-section-title">Child Activities</h3>
+<div class="activity-columns">
 
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Child Attendance</strong>
-                        <span class="status" id="attendanceStatus"></span>
-                    </div>
-                    <button id="attendanceButton" class="success">
-                        Mark Child Present
-                    </button>
-                </div>
+    <!-- CHILD ACTIVITIES - LEFT COLUMN -->
 
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Child Refreshments</strong>
-                        <span class="status" id="refreshmentStatus"></span>
-                    </div>
-                    <button id="refreshmentButton" class="success">
-                        Mark Child Refreshments Given
-                    </button>
-                </div>
+    <div class="child-activities-panel">
 
-                <div class="activity">
-                    <div class="activity-info">
-                        <strong>Child Lunch</strong>
-                        <span class="status" id="lunchStatus"></span>
-                    </div>
-                    <button id="lunchButton" class="success">
-                        Mark Child Lunch Given
-                    </button>
-                </div>
+        <h3 class="activity-section-title">
+            Child Activities
+        </h3>
+
+        <div class="activity">
+            <div class="activity-info">
+                <strong>Child Attendance</strong>
+                <span class="status" id="attendanceStatus"></span>
+            </div>
+            <button id="attendanceButton" class="success">
+                Mark Child Present
+            </button>
+        </div>
+
+        <div class="activity">
+            <div class="activity-info">
+                <strong>Child Refreshments</strong>
+                <span class="status" id="refreshmentStatus"></span>
+            </div>
+            <button id="refreshmentButton" class="success">
+                Mark Child Refreshments Given
+            </button>
+        </div>
+
+        <div class="activity">
+            <div class="activity-info">
+                <strong>Child Lunch</strong>
+                <span class="status" id="lunchStatus"></span>
+            </div>
+            <button id="lunchButton" class="success">
+                Mark Child Lunch Given
+            </button>
+        </div>
+
+    </div>
 
 
-                <!-- DYNAMIC GUARDIAN SECTION -->
+    <!-- GUARDIAN ACTIVITIES - RIGHT COLUMN -->
 
-                <div class="guardian-section">
+    <div class="guardian-section">
 
-                    <div class="guardian-section-heading">
+        <div class="guardian-section-heading">
 
-                        <h3>Guardian Activities</h3>
+            <h3>Guardian Activities</h3>
 
-                        <button
-                            type="button"
-                            class="add-guardian-button"
-                            id="addGuardianButton"
-                        >
-                            + Add Another Guardian
-                        </button>
+            <button
+                type="button"
+                class="add-guardian-button"
+                id="addGuardianButton"
+            >
+                + Add Another Guardian
+            </button>
 
-                    </div>
+        </div>
 
-                    <p class="guardian-count" id="guardianCount">
-                        1 guardian registered
-                    </p>
+        <p class="guardian-count" id="guardianCount">
+            1 guardian registered
+        </p>
 
-                    <div id="guardianList"></div>
+        <div id="guardianList"></div>
 
-                </div>
+    </div>
 
+</div>
+
+
+<!-- SCAN NEXT CHILD -->
 
                 <button id="scanNext" class="primary">
                     Scan Next Child
